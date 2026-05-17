@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minigolf Master 3D</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+    <div id="ui-container">
+        <!-- Hauptmenü -->
+        <div id="main-menu" class="overlay active">
+            <h1 class="glow-text">MINIGOLF MASTER</h1>
+            <div class="menu-buttons">
+                <button id="start-btn" class="primary-btn">SPIEL STARTEN</button>
+                <button id="level-select-btn">LEVELAUSWAHL</button>
+                <button id="highscore-btn">BESTENLISTE</button>
+                <button id="settings-btn">EINSTELLUNGEN</button>
+            </div>
+        </div>
+
+        <!-- Level-Auswahl -->
+        <div id="level-menu" class="overlay hidden">
+            <h2>Wähle ein Level</h2>
+            <div class="level-grid">
+                <button class="level-btn active" data-level="1">Level 1: Der Start</button>
+                <button class="level-btn" data-level="2">Level 2: Die Brücke</button>
+                <button class="level-btn" data-level="3">Level 3: Das Labyrinth</button>
+                <button class="level-btn" data-level="4">Level 4: Der Aufstieg</button>
+                <button class="level-btn" data-level="5">Level 5: Slalom</button>
+            </div>
+            <button id="level-back-btn" class="back-btn">Zurück</button>
+        </div>
+
+        <!-- Einstellungsmenü -->
+        <div id="settings-menu" class="overlay hidden">
+            <h2>Einstellungen</h2>
+            <div class="settings-content">
+                <div class="setting-item">
+                    <label>Musik-Lautstärke</label>
+                    <input type="range" id="music-volume" min="0" max="1" step="0.01" value="0.5">
+                </div>
+                <div class="setting-item">
+                    <label>Effekt-Lautstärke</label>
+                    <input type="range" id="sfx-volume" min="0" max="1" step="0.01" value="0.7">
+                </div>
+                <div class="setting-item">
+                    <label>Grafikqualität</label>
+                    <select id="graphics-quality">
+                        <option value="low">Niedrig (Performance)</option>
+                        <option value="medium" selected>Mittel (Standard)</option>
+                        <option value="high">Hoch (Qualität)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Schatten</label>
+                    <input type="checkbox" id="shadows-toggle" checked>
+                </div>
+            </div>
+            <button id="settings-back-btn" class="back-btn">Speichern & Zurück</button>
+        </div>
+
+        <!-- Highscore Board -->
+        <div id="highscore-board" class="overlay hidden">
+            <h2>Bestenliste</h2>
+            <div id="highscore-list" class="scrollable-list">
+                <div class="loading-spinner">Lade...</div>
+            </div>
+            <button id="highscore-back-btn" class="back-btn">Zurück</button>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hud-container hidden">
+            <div class="hud-top-left">
+                <div class="hud-item">Level: <span id="current-hole">1</span></div>
+                <div class="hud-item">Schläge: <span id="stroke-count">0</span></div>
+            </div>
+            <div class="hud-bottom-center">
+                <div id="power-bar-container" class="hidden">
+                    <div id="power-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Win Screen (Dynamic) -->
+        <div id="win-screen" class="overlay hidden">
+            <h2 class="win-title">LOCH IN EINS!</h2>
+            <p>Du hast <span id="final-strokes">0</span> Schläge benötigt.</p>
+            <div class="input-group">
+                <input type="text" id="player-name" placeholder="Dein Name" maxlength="15">
+            </div>
+            <button id="save-score-btn" class="primary-btn">SCORE SPEICHERN</button>
+            <button id="next-level-btn">NÄCHSTES LEVEL</button>
+            <button id="menu-btn">HAUPTMENÜ</button>
+        </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
