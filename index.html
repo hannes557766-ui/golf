@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Golf</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: sans-serif; }
+        #ui { position: absolute; top: 10px; left: 10px; color: white; text-shadow: 1px 1px 2px black; pointer-events: none; }
+        #leaderboard { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.5); color: white; padding: 10px; border-radius: 5px; }
+        #overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 10px; display: none; text-align: center; }
+        input { margin: 10px 0; padding: 5px; }
+        button { padding: 5px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <h1 id="strokeCount">Schläge: 0</h1>
+    </div>
+    <div id="leaderboard">
+        <h3>Bestenliste</h3>
+        <ul id="scoreList"></ul>
+    </div>
+    <div id="overlay">
+        <h2>Ziel erreicht!</h2>
+        <p>Deine Schläge: <span id="finalScore">0</span></p>
+        <input type="text" id="playerName" placeholder="Dein Name"><br>
+        <button id="submitScore">Speichern</button>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
